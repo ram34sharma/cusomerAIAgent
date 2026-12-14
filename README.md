@@ -65,7 +65,8 @@ limit reached                    -> stop safely                 (FAILED)
 
 ## Prerequisites
 
-- JDK **8** (`java -version` shows 1.8.x) and Maven 3.6.3+
+- JDK **8** (`java -version` shows 1.8.x) and `JAVA_HOME` pointing to it
+- Maven is **not** required: the Maven Wrapper (`mvnw` / `mvnw.cmd`) downloads Maven 3.9.11 on first use
 - Node.js **22.12+** and npm
 
 ## Run it
@@ -74,7 +75,7 @@ limit reached                    -> stop safely                 (FAILED)
 
 ```bash
 cd backend
-mvn spring-boot:run
+./mvnw spring-boot:run        # Windows: mvnw.cmd spring-boot:run
 ```
 
 **2. Frontend** on http://localhost:5173. Vite forwards `/api` to the backend.
@@ -90,7 +91,7 @@ npm run dev
 ```bash
 export ANTHROPIC_API_KEY=your-key
 cd backend
-mvn spring-boot:run -Dspring-boot.run.profiles=anthropic
+./mvnw spring-boot:run -Dspring-boot.run.profiles=anthropic   # Windows: mvnw.cmd ...
 ```
 
 Useful URLs: H2 console http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:supportdb`, user `sa`).
@@ -99,7 +100,7 @@ Seed data: tickets `TCK-1001` to `TCK-1003` and 7 FAQ articles.
 ## Tests
 
 ```bash
-cd backend && mvn test        # 30 JUnit 5 unit + Spring integration tests (mock LLM)
+cd backend && ./mvnw test        # 30 JUnit 5 unit + Spring integration tests (mock LLM)
 cd frontend && npm test       # 18 Vitest component / hook / API tests
 cd frontend && npm run build  # strict type check + production bundle
 ```
