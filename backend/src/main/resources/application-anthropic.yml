@@ -1,0 +1,4 @@
+# Run with:  ANTHROPIC_API_KEY=... mvn spring-boot:run -Dspring-boot.run.profiles=anthropic
+agent:
+  llm:
+    provider: anthropic

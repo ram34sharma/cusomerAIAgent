@@ -1,0 +1,47 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: support-agent
+  datasource:
+    # In-memory H2. For PostgreSQL later: change url/username/password + add the postgresql driver.
+    url: jdbc:h2:mem:supportdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop        # dev only; production uses Flyway/Liquibase migrations
+    open-in-view: false
+    defer-datasource-initialization: true   # run data.sql AFTER Hibernate creates the tables
+  sql:
+    init:
+      mode: always
+  h2:
+    console:
+      enabled: true                # http://localhost:8080/h2-console  (JDBC URL above, user sa)
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+agent:
+  max-iterations: 5
+  max-tool-calls-per-response: 4
+  tool-timeout-seconds: 10
+  cors-allowed-origins:
+    - http://localhost:5173
+  llm:
+    provider: ${AGENT_LLM_PROVIDER:mock}   # mock | anthropic
+    model: claude-opus-5-5
+    api-key: ${ANTHROPIC_API_KEY:}         # NEVER put a real key in this file
+    max-tokens: 16000
+    timeout-seconds: 60
+    max-retries: 2
+    effort: medium
+    fallbacks-enabled: true
+
+logging:
+  pattern:
+    level: "%5p [%X{correlationId:-}]"
+  level:
+    com.acme.supportagent: INFO
